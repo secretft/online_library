@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Books</h2>
+
+<form method="get" class="mb-3">
+  <div class="input-group">
+    <input type="text" name="q" class="form-control" placeholder="Search by title or author" value="{{ query or '' }}">
+    <button class="btn btn-outline-secondary" type="submit">Search</button>
+  </div>
+</form>
+
+{% if books %}
+  <div class="row">
+    {% for book in books %}
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ book.title }}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">{{ book.author }}</h6>
+          <p class="card-text">{{ book.description[:80] }}...</p>
+          <p>
+            {% if book.available %}
+              <span class="badge bg-success">Available</span>
+            {% else %}
+              <span class="badge bg-secondary">Borrowed</span>
+            {% endif %}
+          </p>
+          <a href="{{ url_for('book_detail', book_id=book.id) }}" class="btn btn-sm btn-primary">View</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No books found.</p>
+{% endif %}
+{% endblock %}

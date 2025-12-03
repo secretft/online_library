@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ book.title }}</h2>
+<h5 class="text-muted">{{ book.author }}</h5>
+<p>{{ book.description }}</p>
+
+<p>
+  {% if book.available %}
+    <span class="badge bg-success">Available</span>
+  {% else %}
+    <span class="badge bg-secondary">Borrowed</span>
+  {% endif %}
+</p>
+
+{% if user %}
+  {% if book.available %}
+    <form method="post" action="{{ url_for('borrow', book_id=book.id) }}">
+      <button class="btn btn-primary">Borrow this book</button>
+    </form>
+  {% else %}
+    <p>Одоогоор захиалагдсан байна.</p>
+  {% endif %}
+{% else %}
+  <p>Ном захиалах бол <a href="{{ url_for('login') }}">нэвтэрнэ үү</a>.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>
+  {% if book %}Edit Book{% else %}New Book{% endif %}
+</h2>
+
+<form method="post">
+  <div class="mb-3">
+    <label>Title</label>
+    <input name="title" class="form-control" value="{{ book.title if book else '' }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Author</label>
+    <input name="author" class="form-control" value="{{ book.author if book else '' }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Description</label>
+    <textarea name="description" class="form-control" rows="4">{{ book.description if book else '' }}</textarea>
+  </div>
+
+  {% if book %}
+  <div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" id="available" name="available" {% if book.available %}checked{% endif %}>
+    <label class="form-check-label" for="available">Available</label>
+  </div>
+  {% endif %}
+
+  <button class="btn btn-primary">Save</button>
+</form>
+{% endblock %}
